@@ -8,8 +8,10 @@ import { parse, renderNode } from './parser';
 
 const initalCode = `<h1>Character</h1>
 
-<AbilityScore name="STR" score="16" />
-<AbilityScore name="DEX" score="14" />
+<Row>
+  <AbilityScore name="STR" score="16" />
+  <AbilityScore name="DEX" score="14" />
+</Row>
 `;
 
 const autoCompleteOptions = Object.keys(components).map((name) => {

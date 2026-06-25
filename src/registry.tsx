@@ -1,4 +1,5 @@
 import { AbilityScore } from './components/AbilityScore';
+import Row from './components/Row';
 
 
 const h1 = (props: any) => <h1>{ props.children }</h1>;
@@ -20,5 +21,9 @@ export const components = {
   AbilityScore: {
     component: AbilityScore,
     attributes: ['name', 'score']
+  },
+  Row: {
+    component: Row,
+    attributes: ['gap', 'layout']
   },
 };

@@ -1,4 +1,5 @@
 import { parseDocument } from 'htmlparser2';
+import { cloneElement, isValidElement } from 'react';
 
 
 export function parse(source: string) {
@@ -8,7 +9,8 @@ export function parse(source: string) {
 
 export function renderNode(node: any, registry: Record<string, any>) {
   if (node.type === 'text') {
-    return node.data;
+    const text = node.data.trim();
+    return text.length ? text : null;
   } else if (node.type === 'tag') {
     const entry = registry[node.name];
     if (!entry) return null;
@@ -18,8 +20,15 @@ export function renderNode(node: any, registry: Record<string, any>) {
 
     const props = coerceProps(node.attribs || {});
     const children = (node.children || [])
-      .map((c: any) => renderNode(c, registry))
-      .flat()
+      .map((c: any, i: number) => {
+        const child = renderNode(c, registry);
+
+        if (isValidElement(child)) {
+          return cloneElement(child, { key: i });
+        }
+
+        return child;
+      })
       .filter((v: any) => v !== null && v !== undefined);
     
     return handler({ ...props, children });
