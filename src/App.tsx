@@ -27,6 +27,12 @@ export default function App() {
     try {
       const ast = parse(source);
       const rendered = ast.map((node: any, i: number) => {
+        const openTags = (source.match(/</g) ?? []).length;
+        const closeTags = (source.match(/>/g) ?? []).length;
+
+        if (openTags !== closeTags) {
+          throw new Error(`Unclosed tag`);
+        }
         const output = renderNode(node, components);
 
         return (
@@ -37,7 +43,7 @@ export default function App() {
       });
       setOutput(rendered);
     } catch (error) {
-      alert(`Compile Error: ${error}`);
+      alert(error);
     }
   }, [source]);
 

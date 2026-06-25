@@ -1,9 +1,11 @@
 import { parseDocument } from 'htmlparser2';
 import { cloneElement, isValidElement } from 'react';
+import { components } from './registry';
 
 
 export function parse(source: string) {
   const doc = parseDocument(source, { xmlMode: true });
+  validateNodes(doc.children, components);
   return doc.children;
 }
 
@@ -48,4 +50,15 @@ function coerceProps(props: Record<string, any>) {
   }
 
   return out;
+}
+
+function validateNodes(nodes: any[], registry: Record<string, any>) {
+  for (const node of nodes) {
+    if (node.type === 'tag') {
+      if (!registry[node.name]) {
+        throw new Error(`Unknown component "${node.name}"`);
+      }
+      validateNodes(node.children || [], registry);
+    }
+  }
 }
